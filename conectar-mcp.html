@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Conectar o Claude ao Octadesk · Hub Atendimento</title>
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="hub-extra.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script defer src="config.js"></script>
+<script type="module" src="conectar-mcp.js"></script>
+</head>
+<body>
+<main class="login">
+  <section class="login-caixa" aria-live="polite">
+    <h1>Conectar ao Octadesk</h1>
+    <p class="sub" id="mcpMensagem">Carregando…</p>
+
+    <form id="mcpLogin" class="login-caixa" novalidate hidden>
+      <div class="campo"><label for="mcpEmail">E-mail do hub</label><input type="email" id="mcpEmail" autocomplete="username" required></div>
+      <div class="campo"><label for="mcpSenha">Senha do hub</label><input type="password" id="mcpSenha" autocomplete="current-password" required></div>
+      <button type="submit" class="bt pri">Entrar</button>
+    </form>
+
+    <div id="mcpPedido" hidden>
+      <p><strong id="mcpApp"></strong> quer consultar os tickets do Octadesk com o seu login do hub (<span id="mcpConta"></span>).</p>
+      <p class="sub">Depois de autorizar, você volta para <strong id="mcpDestino"></strong>. Autorize só se foi você que pediu esta conexão.</p>
+      <p><button type="button" class="bt pri" id="mcpAutorizar">Autorizar</button></p>
+      <p><button type="button" class="bt sec" id="mcpRecusar">Recusar</button></p>
+    </div>
+
+    <p class="aviso erro" id="mcpErro" role="alert" hidden></p>
+  </section>
+</main>
+</body>
+</html>
